@@ -1,6 +1,7 @@
-use crate::{AppState, AuthResponse, AppUser};
+use crate::{AppState, AuthResponse, AppUser,BookFullInfo};
 use sqlx::{query, query_as};  
 use serde::Deserialize;
+
 
 #[derive(Debug, Deserialize)]
 pub struct LoginParams {
@@ -9,6 +10,7 @@ pub struct LoginParams {
     password: String,
 }
 
+//*вход */
 #[tauri::command]
 pub async fn auth_login_v1(
     params: LoginParams,
@@ -48,6 +50,9 @@ pub async fn auth_login_v1(
     })
 }
 
+
+
+//*регистрация */
 #[tauri::command]
 pub async fn auth_register_v1(
     username: String,
@@ -108,4 +113,41 @@ pub async fn auth_register_v1(
     } else {
         Err("Не удалось создать пользователя".to_string())
     }
+}
+
+
+//* работа с выводом информации в таблицу */
+#[tauri::command]
+pub async fn get_books_full_info(state: tauri::State<'_, AppState>) -> Result<Vec<BookFullInfo>, String> {
+    let books = sqlx::query_as::<_, BookFullInfo>(
+        r#"
+        SELECT 
+            b.id_book,
+            b.name,
+            b.year,
+            b.price,
+            COALESCE(p.name, 'Неизвестно') as publishing_name,
+            COALESCE(
+                string_agg(DISTINCT a.name || ' ' || a.second_name, ', '),
+                'Нет авторов'
+            ) as authors,
+            COALESCE(
+                string_agg(DISTINCT g.name, ', '),
+                'Нет жанров'
+            ) as genres
+        FROM book b
+        LEFT JOIN publishing p ON b.id_publishing = p.id_publishing
+        LEFT JOIN author_book ab ON b.id_book = ab.book_id
+        LEFT JOIN author a ON ab.author_id = a.id_author
+        LEFT JOIN book_genre bg ON b.id_book = bg.book_id
+        LEFT JOIN genre g ON bg.genre_id = g.id_genre
+        GROUP BY b.id_book, b.name, b.year, b.price, p.name
+        ORDER BY b.id_book
+        "#
+    )
+    .fetch_all(&state.db)
+    .await
+    .map_err(|e| format!("Ошибка получения информации о книгах: {}", e))?;
+    
+    Ok(books)
 }

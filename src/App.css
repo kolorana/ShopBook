@@ -1,6 +1,31 @@
-/* index.css или App.css */
+/* App.css */
+
 html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
+}
+
+.app-container {
+  
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: #FEFDE4;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  padding: 0; 
+  min-height: 100vh;
+  width: calc(100% - 250px);
+  background: #FEFDE4;
+}
+
+.full-content {
+  flex: 1;
+  width: 100%;
+  min-height: 100vh;
+  background: #FEFDE4;
 }

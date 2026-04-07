@@ -1,0 +1,64 @@
+/* Navigation.css */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: linear-gradient(135deg, #FEEDD0 0%, #FEEDD0 100%);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  border-top-right-radius: 33px;
+  
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  margin-top: 20px;
+  
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  margin: 5px 15px;
+  color: #6C2B2B;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  gap: 12px;
+  font-family: 'Lemon', sans-serif;
+
+  
+}
+
+.sidebar-link:hover {
+  background: rgba(108, 43, 43, 0.1);
+  transform: translateX(5px);
+  border-radius: 33px;
+}
+
+.sidebar-link.active {
+  background: #6BB2AE;
+  color: #FFFFFF;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  border-radius: 33px;
+  
+}
+
+.sidebar-icon {
+  font-size: 20px;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebar-label {
+  flex: 1;
+}

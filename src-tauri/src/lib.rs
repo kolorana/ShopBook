@@ -155,6 +155,17 @@ pub struct AuthResponse {
     pub is_active: bool,
 }
 
+#[derive(Debug, sqlx::FromRow, serde::Serialize, Clone)]
+pub struct BookFullInfo {
+   pub id_book: i64,
+    pub name: String,
+    pub year: i32,
+    pub price: rust_decimal::Decimal,
+    pub publishing_name: String,
+    pub authors: String,
+    pub genres: String, 
+}
+
 pub struct AppState {
     pub db: PgPool,
 }
@@ -182,6 +193,7 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             commands::auth_login_v1,  
             commands::auth_register_v1,
+            commands::get_books_full_info,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
