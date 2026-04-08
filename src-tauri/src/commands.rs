@@ -128,6 +128,9 @@ pub async fn auth_register_v1(
 
 
 
+
+
+
 //* работа с выводом информации в таблицу */
 #[tauri::command]
 pub async fn get_books_full_info(state: tauri::State<'_, AppState>) -> Result<Vec<BookFullInfo>, String> {
@@ -165,6 +168,11 @@ pub async fn get_books_full_info(state: tauri::State<'_, AppState>) -> Result<Ve
 }
 
 
+
+
+
+
+
 //* поиск с фильтрацией */
 #[tauri::command]
 pub async fn search_all(
@@ -181,6 +189,7 @@ pub async fn search_all(
         r#"
         SELECT 
             b.id_book,
+
             b.name,
             b.year,
             b.price,
@@ -254,6 +263,14 @@ pub async fn search_all(
         .await
         .map_err(|e| format!("Ошибка поиска: {}", e))
 }
+
+
+
+
+
+
+
+
 
 //*все жанры */
 #[tauri::command]

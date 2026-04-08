@@ -1,47 +1,39 @@
 /* src/page/home.css */
 
-/* Основной контейнер */
 .home-container {
   min-height: 100vh;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   padding: 20px;
+  font-family: 'a_FuturaRound', sans-serif;
 }
+
 
 .home-content {
   max-width: 1400px;
   margin: 0 auto;
   background: white;
-  border-radius: 16px;
+  border-radius: 33px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   overflow: hidden;
   padding: 30px;
 }
 
-/* Заголовок */
+
 .home-header {
   text-align: center;
   margin-bottom: 30px;
   padding-bottom: 20px;
-  border-bottom: 2px solid #e0e0e0;
+  border-bottom: none;
+  font-family: 'a_CooperBlack', sans-serif;
 }
 
 .home-header h1 {
   color: #333;
-  font-size: 2rem;
+  font-size: 50px;
   margin: 0;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #E33960 0%, #E33960 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Панель поиска */
-.search-panel {
-  background: #f8f9fa;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .search-bar {
@@ -52,18 +44,19 @@
 }
 
 .search-input {
-  flex: 2;
+  flex: 1;
   padding: 12px 16px;
   border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: 33px;
   font-size: 14px;
   transition: all 0.3s;
   font-family: inherit;
+  background: white;
 }
 
 .search-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #6BB2AE;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
@@ -72,64 +65,28 @@
   cursor: not-allowed;
 }
 
-.search-type {
-  flex: 1;
-  padding: 12px 16px;
-  border: 2px solid #e0e0e0;
-  border-radius: 8px;
-  font-size: 14px;
-  background: white;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-family: inherit;
-}
-
-.search-type:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-.search-type:disabled {
-  background-color: #f5f5f5;
-  cursor: not-allowed;
-}
-
-.search-btn, .reset-btn {
-  padding: 12px 24px;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.3s;
-  font-weight: 500;
-  font-family: inherit;
-}
-
-.search-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.search-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-}
-
 .reset-btn {
-  background-color: #dc3545;
-  color: white;
+  padding: 12px 24px;
+  border: 1px solid #d0d0d0;
+  border-radius: 33px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 400;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #666666;
 }
 
 .reset-btn:hover:not(:disabled) {
-  background-color: #c82333;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+  background-color: #f0f0f0;
+  border-color: #b0b0b0;
+  color: #555555;
 }
 
-.search-btn:disabled, .reset-btn:disabled {
-  opacity: 0.6;
+.reset-btn:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
 }
 
 /* Фильтры */
@@ -139,30 +96,29 @@
   flex-wrap: wrap;
   margin-bottom: 15px;
   padding-top: 10px;
-  border-top: 1px solid #e0e0e0;
+  border-top: none;
 }
 
 .filter-select {
-  flex: 1;
+  flex: 0.25;
   padding: 10px 14px;
   border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: 33px;
   font-size: 14px;
   background: white;
   cursor: pointer;
-  transition: all 0.3s;
   font-family: inherit;
   min-width: 150px;
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px;
+
 }
 
 .filter-select:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-.filter-select:disabled {
-  background-color: #f5f5f5;
-  cursor: not-allowed;
+   outline: none;
+  border-color: #6BB2AE;
 }
 
 .price-filters {
@@ -173,19 +129,20 @@
 }
 
 .price-input {
-  flex: 1;
+  flex: 0.1;
   padding: 10px 14px;
   border: 2px solid #e0e0e0;
-  border-radius: 8px;
+  border-radius: 33px;
   font-size: 14px;
   transition: all 0.3s;
   font-family: inherit;
   min-width: 100px;
+  background: white;
 }
 
 .price-input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #6BB2AE;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
@@ -204,7 +161,6 @@
   font-weight: 500;
 }
 
-/* Информация о поиске */
 .search-info {
   display: flex;
   justify-content: space-between;
@@ -220,7 +176,7 @@
 }
 
 .results-count strong {
-  color: #667eea;
+  color: #6BB2AE;
   font-size: 18px;
 }
 
@@ -235,10 +191,10 @@
 .filter-tag {
   background: white;
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: 33px;
   font-size: 12px;
-  color: #667eea;
-  border: 1px solid #667eea;
+  color: #6BB2AE;
+  border: 1px solid #6BB2AE;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -249,7 +205,7 @@
   background-color: #f8d7da;
   color: #721c24;
   padding: 15px;
-  border-radius: 8px;
+  border-radius: 33px;
   margin-bottom: 20px;
   display: flex;
   justify-content: space-between;
@@ -263,7 +219,7 @@
   color: white;
   border: none;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 33px;
   cursor: pointer;
   transition: all 0.3s;
 }
@@ -284,10 +240,12 @@
   border-collapse: collapse;
   background: white;
   font-size: 14px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .book-table thead {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:  #6BB2AE 0%;
   color: white;
 }
 
@@ -324,10 +282,9 @@
 
 .price-cell {
   font-weight: 600;
-  color: #28a745;
+  color: #6BB2AE;
 }
 
-/* Пустое состояние */
 .empty-row td {
   padding: 60px 20px !important;
 }
@@ -355,60 +312,31 @@
   color: #bbb;
 }
 
-/* Загрузка */
 .loading {
   text-align: center;
   padding: 60px;
   font-size: 18px;
-  color: #667eea;
+  color: #6BB2AE;
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
-  .home-content {
-    padding: 20px;
-  }
-  
-  .search-bar {
-    flex-direction: column;
-  }
-  
-  .filters-bar {
-    flex-direction: column;
-  }
-  
-  .price-filters {
-    width: 100%;
-  }
-  
-  .search-info {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .book-table th,
-  .book-table td {
-    padding: 8px 10px;
-    font-size: 12px;
-  }
-  
-  .home-header h1 {
-    font-size: 1.5rem;
-  }
+
+.sortable-header {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s;
 }
 
-@media (max-width: 480px) {
-  .home-content {
-    padding: 15px;
-  }
-  
-  .search-panel {
-    padding: 15px;
-  }
-  
-  .book-table th,
-  .book-table td {
-    padding: 6px 8px;
-    font-size: 11px;
-  }
+.sortable-header:hover {
+  background: #82c5c2;
+}
+
+.sort-icon {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.sortable-header:active {
+  transform: scale(0.98);
 }
