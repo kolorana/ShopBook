@@ -10,6 +10,10 @@ pub struct LoginParams {
     password: String,
 }
 
+
+
+
+
 //*вход */
 #[tauri::command]
 pub async fn auth_login_v1(
@@ -49,6 +53,10 @@ pub async fn auth_login_v1(
         is_active: user.is_active,
     })
 }
+
+
+
+
 
 
 
@@ -116,6 +124,10 @@ pub async fn auth_register_v1(
 }
 
 
+
+
+
+
 //* работа с выводом информации в таблицу */
 #[tauri::command]
 pub async fn get_books_full_info(state: tauri::State<'_, AppState>) -> Result<Vec<BookFullInfo>, String> {
@@ -150,4 +162,112 @@ pub async fn get_books_full_info(state: tauri::State<'_, AppState>) -> Result<Ve
     .map_err(|e| format!("Ошибка получения информации о книгах: {}", e))?;
     
     Ok(books)
+}
+
+
+//* поиск с фильтрацией */
+#[tauri::command]
+pub async fn search_all(
+    state: tauri::State<'_, AppState>, 
+    search_query: String,
+    search_by: Option<String>,
+    min_price: Option<rust_decimal::Decimal>,
+    max_price: Option<rust_decimal::Decimal>,
+    genre: Option<String>,
+) -> Result<Vec<BookFullInfo>, String> {
+    
+    // Базовый SQL запрос
+    let mut query = String::from(
+        r#"
+        SELECT 
+            b.id_book,
+            b.name,
+            b.year,
+            b.price,
+            COALESCE(p.name, 'Неизвестно') as publishing_name,
+            COALESCE(
+                STRING_AGG(DISTINCT CONCAT(a.name, ' ', a.second_name, ' ', COALESCE(a.middle_name, '')), ', '),
+                'Нет авторов'
+            ) as authors,
+            COALESCE(
+                STRING_AGG(DISTINCT g.name, ', '),
+                'Нет жанров'
+            ) as genres
+        FROM book b
+        LEFT JOIN publishing p ON b.id_publishing = p.id_publishing
+        LEFT JOIN author_book ba ON b.id_book = ba.book_id
+        LEFT JOIN author a ON ba.author_id = a.id_author
+        LEFT JOIN book_genre bg ON b.id_book = bg.book_id
+        LEFT JOIN genre g ON bg.genre_id = g.id_genre
+        WHERE 1=1
+        "#
+    );
+    
+    // Текстовый поиск
+    if !search_query.is_empty() {
+        let text_condition = match search_by.as_deref() {
+            Some("name") => format!(" AND b.name ILIKE '%{}%'", search_query.replace('\'', "''")),
+            Some("author") => format!(" AND CONCAT(a.name, ' ', a.second_name, ' ', COALESCE(a.middle_name, '')) ILIKE '%{}%'", search_query.replace('\'', "''")),
+            Some("year") => format!(" AND CAST(b.year AS TEXT) ILIKE '%{}%'", search_query.replace('\'', "''")),
+            Some("publisher") => format!(" AND p.name ILIKE '%{}%'", search_query.replace('\'', "''")),
+            Some("genre") => format!(" AND g.name ILIKE '%{}%'", search_query.replace('\'', "''")),
+            Some("price") => format!(" AND CAST(b.price AS TEXT) ILIKE '%{}%'", search_query.replace('\'', "''")),
+            _ => format!(" AND (b.name ILIKE '%{}%' OR CONCAT(a.name, ' ', a.second_name, ' ', COALESCE(a.middle_name, '')) ILIKE '%{}%' OR CAST(b.year AS TEXT) ILIKE '%{}%' OR p.name ILIKE '%{}%' OR g.name ILIKE '%{}%')", 
+                        search_query.replace('\'', "''"),
+                        search_query.replace('\'', "''"),
+                        search_query.replace('\'', "''"),
+                        search_query.replace('\'', "''"),
+                        search_query.replace('\'', "''")),
+        };
+        query.push_str(&text_condition);
+    }
+    
+    // Фильтр по жанру (если не используется текстовый поиск по жанру)
+    if let Some(genre_name) = genre {
+        if !genre_name.is_empty() && search_by.as_deref() != Some("genre") {
+            query.push_str(&format!(" AND g.name ILIKE '%{}%'", genre_name.replace('\'', "''")));
+        }
+    }
+    
+    // Фильтр по минимальной цене
+    if let Some(min) = min_price {
+        query.push_str(&format!(" AND b.price >= {}", min));
+    }
+    
+    // Фильтр по максимальной цене
+    if let Some(max) = max_price {
+        query.push_str(&format!(" AND b.price <= {}", max));
+    }
+    
+    // GROUP BY и ORDER BY
+    query.push_str(
+        r#"
+        GROUP BY b.id_book, b.name, b.year, b.price, p.name
+        ORDER BY b.name
+        "#
+    );
+    
+    println!("SQL Query: {}", query); // Для отладки
+    
+    sqlx::query_as::<_, BookFullInfo>(&query)
+        .fetch_all(&state.db)
+        .await
+        .map_err(|e| format!("Ошибка поиска: {}", e))
+}
+
+//*все жанры */
+#[tauri::command]
+pub async fn get_all_genres(state: tauri::State<'_, AppState>) -> Result<Vec<String>, String> {
+    let query = r#"
+        SELECT name 
+        FROM genre 
+        ORDER BY name
+    "#;
+    
+    let genres: Vec<String> = sqlx::query_scalar(query)
+        .fetch_all(&state.db)
+        .await
+        .map_err(|e| format!("Ошибка получения жанров: {}", e))?;
+    
+    Ok(genres)
 }

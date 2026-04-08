@@ -194,6 +194,8 @@ pub fn run() {
             commands::auth_login_v1,  
             commands::auth_register_v1,
             commands::get_books_full_info,
+            commands::search_all,
+            commands::get_all_genres,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
