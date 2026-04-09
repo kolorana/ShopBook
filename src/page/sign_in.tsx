@@ -8,7 +8,7 @@ function SignIn() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false); // добавляем состояние загрузки
+  const [isLoading, setIsLoading] = useState(false); 
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -26,7 +26,7 @@ function SignIn() {
       return;
     }
     
-    setIsLoading(true); // начинаем загрузку
+    setIsLoading(true); 
     
     try {
       console.log('Отправляем:', { username_or_email: username, password });
@@ -44,7 +44,7 @@ function SignIn() {
       console.error('Ошибка:', err);
       setError('Неверный логин или пароль');
     } finally {
-      setIsLoading(false); // заканчиваем загрузку
+      setIsLoading(false); 
     }
   };
 
@@ -62,14 +62,14 @@ function SignIn() {
           placeholder="Login or Email"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
-          disabled={isLoading} // блокируем во время загрузки
+          disabled={isLoading} 
         />
         <input
           type="password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          disabled={isLoading} // блокируем во время загрузки
+          disabled={isLoading} 
         />
         <button type="submit" disabled={isLoading}>
           {isLoading ? 'Loading...' : 'Sign in'}

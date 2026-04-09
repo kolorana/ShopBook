@@ -1,0 +1,619 @@
+/* Sales.css - единый стиль для страницы продаж */
+
+/* Основной контейнер */
+.sales-container {
+  padding: 20px;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+.sales-content {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.sales-content h1 {
+  margin: 0 0 25px 0;
+  color: #333;
+  font-size: 28px;
+  font-family: 'a_CooperBlack', sans-serif;
+  background: linear-gradient(135deg, #6BB2AE 0%, #E33960 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Блок статистики для администратора */
+.admin-stats-section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-radius: 33px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-stats-section h2 {
+  margin: 0 0 20px 0;
+  color: #E33960;
+  font-size: 22px;
+  font-family: 'a_CooperBlack', sans-serif;
+}
+
+/* Контейнер таблицы статистики */
+.stats-table-container {
+  overflow-x: auto;
+}
+
+/* Таблица статистики */
+.stats-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 33px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stats-table thead {
+  background: linear-gradient(135deg, #E33960 0%, #c0284d 100%);
+  color: white;
+}
+
+.stats-table th,
+.stats-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.stats-table th {
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.stats-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.stats-table td {
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.employee-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.receipts-count {
+  color: #6BB2AE;
+  font-weight: 600;
+  text-align: center;
+}
+
+.total-sales {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.avg-check {
+  color: #E33960;
+  font-weight: 600;
+}
+
+/* Двухколоночная раскладка */
+.sales-layout {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 25px;
+}
+
+/* Левая панель - каталог книг */
+.catalog-panel {
+  background: white;
+  border-radius: 33px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Поиск */
+.search-box {
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 2px solid #e0e0e0;
+  border-radius: 33px;
+  font-size: 14px;
+  font-family: 'a_FuturaRound', sans-serif;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: #6BB2AE;
+  box-shadow: 0 0 0 3px rgba(107, 178, 174, 0.1);
+}
+
+/* Контейнер таблицы книг */
+.books-table-container {
+  overflow-x: auto;
+}
+
+/* Таблица книг */
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 33px;
+  overflow: hidden;
+}
+
+.books-table thead {
+  background: linear-gradient(135deg, #6BB2AE 0%, #4a8a86 100%);
+  color: white;
+}
+
+.books-table th,
+.books-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.books-table th {
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.books-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.books-table td {
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.book-id {
+  font-weight: 600;
+  color: #6BB2AE;
+  width: 60px;
+}
+
+.book-name {
+  font-weight: 600;
+  color: #333;
+}
+
+.book-authors {
+  font-size: 13px;
+  color: #666;
+}
+
+.book-price {
+  color: #E33960;
+  font-weight: 600;
+}
+
+.book-stock {
+  color: #28a745;
+  font-weight: 600;
+}
+
+/* Кнопка добавления в корзину */
+.add-to-cart-btn-table {
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #6BB2AE 0%, #4a8a86 100%);
+  color: white;
+  border: none;
+  border-radius: 33px;
+  cursor: pointer;
+  font-family: 'a_FuturaRound', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.add-to-cart-btn-table:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(107, 178, 174, 0.3);
+}
+
+.add-to-cart-btn-table:disabled {
+  background: linear-gradient(135deg, #ccc 0%, #bbb 100%);
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Правая панель - корзина */
+.cart-panel {
+  background: white;
+  border-radius: 33px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.cart-panel h2 {
+  margin: 0 0 20px 0;
+  color: #E33960;
+  font-size: 22px;
+  font-family: 'a_CooperBlack', sans-serif;
+}
+
+/* Информация о покупателе */
+.customer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.customer-info input {
+  padding: 10px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 33px;
+  font-size: 14px;
+  font-family: 'a_FuturaRound', sans-serif;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.customer-info input:focus {
+  border-color: #6BB2AE;
+  box-shadow: 0 0 0 3px rgba(107, 178, 174, 0.1);
+}
+
+/* Корзина */
+.cart-items {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.empty-cart {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+/* Таблица корзины */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.cart-table th {
+  text-align: left;
+  padding: 8px 5px;
+  color: #666;
+  font-size: 12px;
+  font-family: 'a_FuturaRound', sans-serif;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.cart-table td {
+  padding: 10px 5px;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+}
+
+.cart-book-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-book-info strong {
+  font-size: 14px;
+  color: #333;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.cart-book-info small {
+  font-size: 11px;
+  color: #999;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.price-cell {
+  color: #E33960;
+  font-weight: 600;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+/* Элементы управления количеством */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-controls button {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #f0f0f0;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s;
+}
+
+.quantity-controls button:hover {
+  background: #6BB2AE;
+  color: white;
+}
+
+.quantity-controls span {
+  min-width: 20px;
+  text-align: center;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0.6;
+  transition: all 0.3s;
+}
+
+.remove-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Итого */
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-top: 2px solid #f0f0f0;
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.cart-total span {
+  color: #666;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.cart-total strong {
+  color: #E33960;
+  font-size: 22px;
+  font-family: 'a_CooperBlack', sans-serif;
+}
+
+/* Способ оплаты */
+.payment-section {
+  margin: 15px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.payment-section label {
+  color: #666;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.payment-section select {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 33px;
+  font-family: 'a_FuturaRound', sans-serif;
+  background: white;
+  cursor: pointer;
+  outline: none;
+}
+
+.payment-section select:focus {
+  border-color: #6BB2AE;
+}
+
+/* Кнопка оформления продажи */
+.complete-sale-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+  color: white;
+  border: none;
+  border-radius: 33px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: 'a_FuturaRound', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+.complete-sale-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Модальное окно с чеком */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 33px;
+}
+
+.receipt-modal {
+  background: white;
+  padding: 30px;
+}
+
+/* Чек */
+.receipt {
+  font-family: 'Courier New', monospace;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px dashed #333;
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.receipt-header h2 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.receipt-header p {
+  margin: 5px 0;
+  color: #666;
+}
+
+.receipt-info {
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.receipt-info p {
+  margin: 5px 0;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.receipt-table th,
+.receipt-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px dashed #ddd;
+}
+
+.receipt-table th {
+  font-weight: 600;
+  border-bottom: 2px solid #333;
+}
+
+.receipt-footer {
+  text-align: right;
+  border-top: 2px dashed #333;
+  padding-top: 15px;
+  margin-top: 10px;
+}
+
+.receipt-footer h3 {
+  margin: 10px 0 0 0;
+  color: #E33960;
+}
+
+.print-btn,
+.close-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 33px;
+  cursor: pointer;
+  font-family: 'a_FuturaRound', sans-serif;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.print-btn {
+  background: #6BB2AE;
+  color: white;
+}
+
+.print-btn:hover {
+  background: #4a8a86;
+  transform: translateY(-1px);
+}
+
+.close-btn {
+  background: #E33960;
+  color: white;
+}
+
+.close-btn:hover {
+  background: #c0284d;
+  transform: translateY(-1px);
+}
+
+/* Загрузка */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 18px;
+  color: #6BB2AE;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.loading-stats {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+.no-stats {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-family: 'a_FuturaRound', sans-serif;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .sales-layout {
+    grid-template-columns: 1fr;
+  }
+  
+  .cart-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .sales-container {
+    padding: 10px;
+  }
+  
+  .books-table th,
+  .books-table td,
+  .stats-table th,
+  .stats-table td {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  
+  .cart-panel {
+    padding: 15px;
+  }
+}

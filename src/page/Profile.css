@@ -1,0 +1,172 @@
+/* src/page/Profile.css */
+
+.profile-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 33px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar {
+  background: linear-gradient(135deg, #6BB2AE 0%, #4a8a86 100%);
+  padding: 40px;
+  text-align: center;
+}
+
+.avatar-icon {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: bold;
+  color: #6BB2AE;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.profile-info {
+  padding: 30px;
+}
+
+.info-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info-group label {
+  font-weight: 600;
+  color: #666;
+  width: 140px;
+}
+
+.info-value {
+  color: #333;
+  flex: 1;
+  text-align: right;
+}
+
+.edit-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 33px;
+  font-family: 'a_FuturaRound', sans-serif;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: #6BB2AE;
+  box-shadow: 0 0 0 3px rgba(107, 178, 174, 0.1);
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 33px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.role-1 {
+  background: #dc3545;
+  color: white;
+}
+
+.role-2 {
+  background: #ffc107;
+  color: #333;
+}
+
+.role-3 {
+  background: #28a745;
+  color: white;
+}
+
+.profile-actions {
+  padding: 20px 30px 30px;
+  text-align: center;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.edit-btn, .save-btn, .cancel-btn {
+  padding: 12px 24px;
+  border-radius: 33px;
+  font-family: 'a_FuturaRound', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.edit-btn {
+  background: #6BB2AE;
+  color: white;
+}
+
+.edit-btn:hover {
+  background: #4a8a86;
+  transform: translateY(-2px);
+}
+
+.save-btn {
+  background: #28a745;
+  color: white;
+}
+
+.save-btn:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+.cancel-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.cancel-btn:hover {
+  background: #5a6268;
+  transform: translateY(-2px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .profile-card {
+    margin: 20px;
+  }
+  
+  .info-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .info-value {
+    text-align: left;
+    width: 100%;
+  }
+  
+  .edit-input {
+    width: 100%;
+  }
+  
+  .profile-actions {
+    flex-direction: column;
+  }
+  
+  .edit-btn, .save-btn, .cancel-btn {
+    width: 100%;
+  }
+}

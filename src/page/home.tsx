@@ -1,6 +1,7 @@
 // src/page/home.tsx
 import { invoke } from '@tauri-apps/api/core';
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './home.css';
 
 interface Book {
@@ -13,24 +14,37 @@ interface Book {
   genres: string;
 }
 
+interface User {
+  id: number;
+  role_id: number;
+}
+
 function Home() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [userRole, setUserRole] = useState<number | null>(null);
   
-  // Состояния для поиска
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [minPrice, setMinPrice] = useState<string>('');
   const [maxPrice, setMaxPrice] = useState<string>('');
   const [selectedGenre, setSelectedGenre] = useState<string>('');
   const [genres, setGenres] = useState<string[]>([]);
-  
-  // Состояния для сортировки
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc' | null>(null);
+  
+  const navigate = useNavigate();
 
-  // Загрузка всех книг при старте
   useEffect(() => {
+    const userStr = localStorage.getItem('user');
+    if (userStr) {
+      try {
+        const user: User = JSON.parse(userStr);
+        setUserRole(user.role_id);
+      } catch (e) {
+        console.error('Ошибка:', e);
+      }
+    }
     loadBooks();
     loadGenres();
   }, []);
@@ -48,7 +62,6 @@ function Home() {
     }
   }
 
-  // Загрузка списка жанров
   async function loadGenres() {
     try {
       const genresList = await invoke<string[]>('get_all_genres');
@@ -58,7 +71,6 @@ function Home() {
     }
   }
 
-  // Функция поиска
   async function searchBooks() {
     try {
       setIsSearching(true);
@@ -66,14 +78,13 @@ function Home() {
       
       const data = await invoke<Book[]>('search_all', {
         searchQuery: searchQuery,
-        searchBy: null, // Всегда ищем везде
+        searchBy: null,
         minPrice: minPrice ? parseFloat(minPrice) : null,
         maxPrice: maxPrice ? parseFloat(maxPrice) : null,
         genre: selectedGenre || null,
       });
       
       setBooks(data);
-      // Сбрасываем сортировку при новом поиске
       setSortOrder(null);
     } catch (err) {
       setError(String(err));
@@ -82,25 +93,21 @@ function Home() {
     }
   }
 
-  // Автоматический поиск при изменении фильтров
   useEffect(() => {
     if (!loading) {
       const timer = setTimeout(() => {
         searchBooks();
-      }, 500); // Задержка 500ms для избежания частых запросов
-      
+      }, 500);
       return () => clearTimeout(timer);
     }
   }, [searchQuery, minPrice, maxPrice, selectedGenre]);
 
-  // Обработчик нажатия Enter
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
       searchBooks();
     }
   };
 
-  // Сброс всех фильтров
   function resetAllFilters() {
     setSearchQuery('');
     setMinPrice('');
@@ -110,16 +117,13 @@ function Home() {
     loadBooks();
   }
 
-  // Сортировка по цене
   const handleSortByPrice = () => {
     let sortedBooks = [...books];
     
     if (sortOrder === null || sortOrder === 'desc') {
-      // Сортировка по возрастанию (дешевые сначала)
       sortedBooks.sort((a, b) => a.price - b.price);
       setSortOrder('asc');
     } else if (sortOrder === 'asc') {
-      // Сортировка по убыванию (дорогие сначала)
       sortedBooks.sort((a, b) => b.price - a.price);
       setSortOrder('desc');
     }
@@ -127,14 +131,46 @@ function Home() {
     setBooks(sortedBooks);
   };
 
-  // Проверка, есть ли активные фильтры
+  // Добавление в корзину
+  // В Home.tsx, обновите функцию addToCart
+
+// В Home.tsx обновите функцию addToCart
+const addToCart = async (book: Book) => {
+  try {
+    const userStr = localStorage.getItem('user');
+    if (!userStr) {
+      alert('Пожалуйста, войдите в систему');
+      navigate('/signin');
+      return;
+    }
+    
+    const user = JSON.parse(userStr);
+    const profile = await invoke<any>('get_user_profile', { userId: user.id });
+    
+    if (!profile.id_customer) {
+      alert('Ошибка: профиль покупателя не найден');
+      return;
+    }
+    
+    await invoke('add_to_cart_db', {
+      customerId: profile.id_customer,
+      bookId: book.id_book,
+      quantity: 1
+    });
+    
+    alert(`Книга "${book.name}" добавлена в корзину!`);
+  } catch (err) {
+    alert(`Ошибка: ${err}`);
+  }
+};
+
   const hasActiveFilters = searchQuery || minPrice || maxPrice || selectedGenre;
 
   if (loading) {
     return (
       <div className="home-container">
         <div className="home-content">
-          <div className="loading"> Загрузка книг...</div>
+          <div className="loading">📚 Загрузка книг...</div>
         </div>
       </div>
     );
@@ -144,19 +180,16 @@ function Home() {
     <div className="home-container">
       <div className="home-content">
         
-        {/* Заголовок */}
         <div className="home-header">
           <h1>Добро пожаловать в библиотеку</h1>
         </div>
 
-        {/* Панель поиска */}
         <div className="search-panel">
-          {/* Строка поиска */}
           <div className="search-bar">
             <input
               type="text"
               className="search-input"
-              placeholder=" Поиск"
+              placeholder="🔍 Поиск книг, авторов, жанров..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyPress={handleKeyPress}
@@ -169,27 +202,24 @@ function Home() {
                 onClick={resetAllFilters}
                 disabled={isSearching}
               >
-                Сбросить
+                Сбросить все
               </button>
             )}
           </div>
           
-          {/* Фильтры (жанр и цена) */}
           <div className="filters-bar">
-            {/* Фильтр по жанру */}
             <select 
               className="filter-select"
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
               disabled={isSearching}
             >
-              <option value=""> Все жанры</option>
+              <option value="">📚 Все жанры</option>
               {genres.map(genre => (
                 <option key={genre} value={genre}>{genre}</option>
               ))}
             </select>
             
-            {/* Фильтр по цене */}
             <div className="price-filters">
               <input
                 type="number"
@@ -212,57 +242,51 @@ function Home() {
             </div>
           </div>
           
-          {/* Информация о результатах */}
           <div className="search-info">
             <div className="results-count">
-               Найдено книг: <strong>{books.length}</strong>
+              📖 Найдено книг: <strong>{books.length}</strong>
             </div>
             {hasActiveFilters && (
               <div className="active-filters">
-                 Активные фильтры:
-                {searchQuery && (
-                  <span className="filter-tag">
-                     "{searchQuery}"
-                  </span>
-                )}
-                {selectedGenre && <span className="filter-tag"> {selectedGenre}</span>}
-                {minPrice && <span className="filter-tag"> от {minPrice} ₽</span>}
-                {maxPrice && <span className="filter-tag"> до {maxPrice} ₽</span>}
+                🏷️ Активные фильтры:
+                {searchQuery && <span className="filter-tag">🔍 "{searchQuery}"</span>}
+                {selectedGenre && <span className="filter-tag">📚 {selectedGenre}</span>}
+                {minPrice && <span className="filter-tag">💰 от {minPrice} ₽</span>}
+                {maxPrice && <span className="filter-tag">💰 до {maxPrice} ₽</span>}
               </div>
             )}
           </div>
         </div>
 
-        {/* Ошибка */}
         {error && (
           <div className="error">
-            <span> Ошибка: {error}</span>
-            <button onClick={loadBooks}>↻ Повторить</button>
+            <span>⚠️ Ошибка: {error}</span>
+            <button onClick={loadBooks}>🔄 Повторить</button>
           </div>
         )}
 
-        {/* Таблица */}
         <div className="table-wrapper">
           <table className="book-table">
             <thead>
               <tr>
-                <th> Название</th>
-                <th> Автор</th>
-                <th> Жанр</th>
-                <th> Год</th>
+                <th>Название</th>
+                <th>Автор</th>
+                <th>Жанр</th>
+                <th>Год</th>
                 <th className="sortable-header" onClick={handleSortByPrice}>
-                   Цена
-                  {sortOrder === 'asc' && <span className="sort-icon"> ↑</span>}
-                  {sortOrder === 'desc' && <span className="sort-icon"> ↓</span>}
-                  {sortOrder === null && <span className="sort-icon"> ↕</span>}
+                  Цена
+                  {sortOrder === 'asc' && <span className="sort-icon">↑</span>}
+                  {sortOrder === 'desc' && <span className="sort-icon">↓</span>}
+                  {sortOrder === null && <span className="sort-icon">↕</span>}
                 </th>
-                <th> Издательство</th>
+                <th>Издательство</th>
+                {userRole === 3 && <th>Действие</th>}
               </tr>
             </thead>
             <tbody>
               {books.length === 0 && !loading && !error ? (
                 <tr className="empty-row">
-                  <td colSpan={6} className="empty-state">
+                  <td colSpan={userRole === 3 ? 7 : 6} className="empty-state">
                     {hasActiveFilters ? (
                       <>
                         <span className="empty-icon">🔍</span>
@@ -271,12 +295,12 @@ function Home() {
                       </>
                     ) : (
                       <>
-                        <span className="empty-icon"></span>
+                        <span className="empty-icon">📚</span>
                         <span>В библиотеке пока нет книг</span>
                       </>
                     )}
-                   </td>
-                 </tr>
+                  </td>
+                </tr>
               ) : (
                 books.map(book => (
                   <tr key={book.id_book}>
@@ -286,11 +310,21 @@ function Home() {
                     <td className="year-cell">{book.year}</td>
                     <td className="price-cell">{book.price} ₽</td>
                     <td className="publisher-cell">{book.publishing_name || '—'}</td>
-                   </tr>
+                    {userRole === 3 && (
+                      <td className="action-cell">
+                        <button 
+                          className="add-to-cart-btn"
+                          onClick={() => addToCart(book)}
+                        >
+                          🛒 В корзину
+                        </button>
+                      </td>
+                    )}
+                  </tr>
                 ))
               )}
             </tbody>
-           </table>
+          </table>
         </div>
         
       </div>

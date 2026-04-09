@@ -1,56 +1,94 @@
-/* Navigation.css */
+/* src/components/Navigation.css */
+
 .sidebar {
   position: fixed;
   left: 0;
   top: 0;
-  width: 250px;
+  width: 280px;
   height: 100vh;
-  background: linear-gradient(135deg, #FEEDD0 0%, #FEEDD0 100%);
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(180deg, #2d5a5e 0%, #1a3d40 100%);
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
   z-index: 1000;
   border-top-right-radius: 33px;
-  
+  border-bottom-right-radius: 33px;
+}
+
+.sidebar-header {
+  padding: 30px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.logo-icon {
+  font-size: 32px;
+}
+
+.logo-text {
+  font-size: 24px;
+  font-weight: 600;
+  color: #FEEDD0;
+  font-family: 'a_CooperBlack', sans-serif;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 33px;
+}
+
+.user-icon {
+  font-size: 20px;
+}
+
+.user-name {
+  color: #FEEDD0;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: 'a_FuturaRound', sans-serif;
 }
 
 .sidebar-nav {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 20px 0;
-  margin-top: 20px;
-  
+  padding: 10px 15px;
+  gap: 5px;
 }
 
 .sidebar-link {
   display: flex;
   align-items: center;
   padding: 12px 20px;
-  margin: 5px 15px;
-  color: #6C2B2B;
+  color: #FEEDD0;
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: 33px;
   transition: all 0.3s ease;
-  font-size: 16px;
+  font-size: 15px;
   gap: 12px;
-  font-family: 'Lemon', sans-serif;
-
-  
+  font-family: 'a_FuturaRound', sans-serif;
 }
 
 .sidebar-link:hover {
-  background: rgba(108, 43, 43, 0.1);
+  background: rgba(255, 255, 255, 0.15);
   transform: translateX(5px);
-  border-radius: 33px;
 }
 
 .sidebar-link.active {
   background: #6BB2AE;
   color: #FFFFFF;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-  border-radius: 33px;
-  
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .sidebar-icon {
@@ -61,4 +99,70 @@
 
 .sidebar-label {
   flex: 1;
+}
+
+.sidebar-footer {
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(220, 53, 69, 0.2);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  border-radius: 33px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'a_FuturaRound', sans-serif;
+  color: #FEEDD0;
+}
+
+.logout-btn:hover {
+  background: rgba(220, 53, 69, 0.4);
+  transform: translateX(5px);
+}
+
+.logout-icon {
+  font-size: 18px;
+}
+
+.logout-label {
+  font-size: 14px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+  }
+  
+  .sidebar-header {
+    padding: 20px 10px;
+  }
+  
+  .logo-text,
+  .user-name,
+  .sidebar-label,
+  .logout-label {
+    display: none;
+  }
+  
+  .user-info {
+    justify-content: center;
+  }
+  
+  .sidebar-link {
+    justify-content: center;
+    padding: 12px;
+  }
+  
+  .logout-btn {
+    justify-content: center;
+    padding: 12px;
+  }
 }
