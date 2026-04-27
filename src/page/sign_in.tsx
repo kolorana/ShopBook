@@ -12,7 +12,6 @@ function SignIn() {
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
-    
     e.preventDefault();
     setError('');
     
@@ -55,34 +54,34 @@ function SignIn() {
   return (
     <div className="signin-container">
       <form onSubmit={handleSubmit}>
-        <h2>Log in</h2>
+        <h2>Вход</h2>
         {error && <div className="error">{error}</div>}
         <input
           type="text"
-          placeholder="Login or Email"
+          placeholder="Логин или Email"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           disabled={isLoading} 
         />
         <input
           type="password"
-          placeholder="Password"
+          placeholder="Пароль"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           disabled={isLoading} 
         />
         <button type="submit" disabled={isLoading}>
-          {isLoading ? 'Loading...' : 'Sign in'}
+          {isLoading ? 'Загрузка...' : 'Войти'}
         </button>
         <div className="register-wrapper">
-          <h4 className='label_register'>Don't have an account?</h4>
+          <h4 className='label_register'>Нет аккаунта?</h4>
           <button 
             className='btn_register' 
             type="button" 
             onClick={handleRegister}
             disabled={isLoading}
           >
-            Register
+            Регистрация
           </button>
         </div>
       </form>

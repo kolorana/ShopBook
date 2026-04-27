@@ -28,7 +28,7 @@
   margin-bottom: 30px;
   text-align: center;
   color: #E33960;
-  font-family: 'Lemon', sans-serif;
+  font-family: 'a_FuturaRound', sans-serif;
   font-size: 35px;
   
 }
@@ -56,7 +56,7 @@
   margin-top: 15px;
   background: #6BB2AE;
   color: white;
-  font-family: 'Lemon', sans-serif;
+  font-family: 'a_FuturaRound', sans-serif;
   font-size: 22px;
   border: none;
   border-radius: 33px;
@@ -94,7 +94,7 @@
   color: #00000055;
   font-size: 14px;
   margin: 0;
-  font-family: 'lemon', sans-serif;
+  font-family: 'a_FuturaRound', sans-serif;
 }
 .btn_register {
   width: auto;
@@ -103,7 +103,7 @@
   color: #FFFDE4;
   border: none;
   font-size: 17px;
-  font-family: 'lemon', sans-serif;
+  font-family: 'a_FuturaRound', sans-serif;
   cursor: pointer;
   margin: 0;
   box-shadow: none;

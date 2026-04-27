@@ -53,7 +53,7 @@ const employeeMenu = [
     { path: '/supplies', label: 'Поставки', icon: '🚚' },
     { path: '/sales', label: 'Продажи', icon: '💰' },
     { path: '/new-supply', label: 'Новая поставка', icon: '➕' },
-    { path: '/customers', label: 'Покупатели', icon: '👥' },
+    // { path: '/customers', label: 'Покупатели', icon: '👥' },
     { path: '/employees', label: 'Сотрудники', icon: '👔' },
     { path: '/profile', label: 'Профиль', icon: '👤' }
   ];

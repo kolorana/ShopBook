@@ -28,7 +28,6 @@ function Register() {
       return;
     }
 
-    
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       setError('Введите корректный email');
@@ -48,7 +47,6 @@ function Register() {
     setIsLoading(true);
 
     try {
-      
       const message = await invoke('auth_register_v1', {
         username: username.trim(),
         email: email.trim(),
@@ -57,7 +55,7 @@ function Register() {
       });
       
       setSuccess(message as string);
-      setTimeout(() => navigate('/'), 2000);
+      setTimeout(() => navigate('/signin'), 2000);
     } catch (err) {
       console.error('Ошибка регистрации:', err);
       setError('Ошибка регистрации: ' + err);
@@ -69,13 +67,13 @@ function Register() {
   return (
     <div className="signin-container">
       <form onSubmit={handleRegister}>
-        <h2>Register</h2>
+        <h2>Регистрация</h2>
         {error && <div className="error">{error}</div>}
         {success && <div className="success">{success}</div>}
         
         <input
           type="text"
-          placeholder="Username"
+          placeholder="Логин"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           disabled={isLoading}
@@ -93,7 +91,7 @@ function Register() {
         
         <input
           type="password"
-          placeholder="Password"
+          placeholder="Пароль"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           disabled={isLoading}
@@ -101,18 +99,18 @@ function Register() {
         />
         
         <button type="submit" disabled={isLoading}>
-          {isLoading ? 'Loading...' : 'Register'}
+          {isLoading ? 'Регистрация...' : 'Зарегистрироваться'}
         </button>
         
         <div className="register-wrapper">
-          <h4 className='label_register'>Already have an account?</h4>
+          <h4 className='label_register'>Уже есть аккаунт?</h4>
           <button 
             className='btn_register' 
             type="button" 
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/signin')}
             disabled={isLoading}
           >
-            Sign in
+            Войти
           </button>
         </div>
       </form>
